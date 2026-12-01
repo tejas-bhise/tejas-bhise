@@ -13,7 +13,11 @@ const spotlight = (e) => {
 // A 3×3 specimen matrix: one hairline grid, each cell a category.
 export default function TechStack() {
   return (
-    <section className="py-28 sm:py-40" aria-labelledby="stack-title">
+    <section className="px-2 py-16 sm:px-4 sm:py-24" aria-labelledby="stack-title">
+      <div className="relative isolate overflow-hidden rounded-[32px] border border-ink/10 bg-gradient-to-br from-white via-[#FBFAF7] to-[#F4F1EC] py-20 text-ink shadow-float sm:rounded-[44px] sm:py-28">
+      <div aria-hidden="true" className="dot-grid absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_70%_60%_at_30%_20%,#000,transparent_75%)]" />
+      <div aria-hidden="true" className="absolute -right-40 -top-40 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(229,69,44,0.10),transparent)]" />
+      <div aria-hidden="true" className="absolute -bottom-40 -left-40 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(16,18,23,0.04),transparent)]" />
       <div className="shell">
         <SectionHeader
           id="stack-title"
@@ -32,7 +36,7 @@ export default function TechStack() {
               whileInView={{ opacity: 1 }}
               viewport={VIEWPORT}
               transition={{ duration: 0.55, ease: EASE, delay: (i % 3) * 0.08 }}
-              className="group relative bg-paper-50 p-7 transition-colors duration-500 hover:bg-white"
+              className="glow-card group relative bg-white/90 p-7 transition-colors duration-500 hover:bg-white"
             >
               <div
                 aria-hidden="true"
@@ -43,7 +47,7 @@ export default function TechStack() {
               />
               <div className="relative">
                 <div className="mb-8 flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-ink/10 bg-white text-ink transition-all duration-500 group-hover:-rotate-6 group-hover:border-signal group-hover:bg-signal group-hover:text-white">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-ink/10 bg-paper-50 text-ink transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:border-signal group-hover:bg-signal group-hover:text-white">
                     <Icon name={c.icon} className="h-[18px] w-[18px]" />
                   </span>
                   <span className="label text-ink-300" aria-hidden="true">
@@ -62,6 +66,7 @@ export default function TechStack() {
             </motion.div>
           ))}
         </div>
+      </div>
       </div>
     </section>
   );

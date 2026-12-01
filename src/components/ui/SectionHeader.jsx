@@ -1,4 +1,5 @@
 import { Reveal, SplitWords } from './Reveal';
+import { Scribble } from './Fx';
 
 // Consistent section opener: mono index label, display title with an optional
 // accent fragment in the signal colour (same typeface), subtitle.
@@ -39,11 +40,14 @@ export default function SectionHeader({
         {lead && <SplitWords text={lead.trim()} />}
         {lead && accent ? ' ' : null}
         {accent && (
-          <SplitWords
-            text={accent}
-            delay={0.08}
-            wordClassName={`serif-accent pr-[0.04em] ${dark ? 'text-signal-400' : 'text-signal-600'}`}
-          />
+          <span className="relative inline-block">
+            <SplitWords
+              text={accent}
+              delay={0.08}
+              wordClassName={`serif-accent pr-[0.04em] ${dark ? 'text-signal-400' : 'text-signal-600'}`}
+            />
+            <Scribble className="-bottom-[0.18em] h-[0.28em] opacity-70" />
+          </span>
         )}
       </H>
       {subtitle && (

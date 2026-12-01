@@ -3,6 +3,7 @@ import { NAV_ITEMS, SITE_NAME, SOCIAL_LINKS, EMAIL_HREF } from '../../content/si
 import { RouteLink } from '../../lib/router';
 import { scrollToTop, useLenis } from '../../lib/smoothScroll';
 import Icon from '../ui/Icon';
+import { RollText } from '../ui/Fx';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -10,7 +11,7 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-ink/10 bg-paper-50">
-      <div className="shell pt-16 sm:pt-20">
+      <div className="shell pt-12 sm:pt-14">
         <div className="grid gap-12 md:grid-cols-12">
           {/* Identity + contact */}
           <div className="md:col-span-5">
@@ -36,7 +37,7 @@ export default function Footer() {
                     to={item.page}
                     className="font-display text-xl font-medium tracking-[-0.015em] text-ink-500 transition-colors hover:text-ink"
                   >
-                    {item.name}
+                    <RollText>{item.name}</RollText>
                   </RouteLink>
                 </li>
               ))}
@@ -68,18 +69,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 border-t border-ink/10 py-6 text-sm text-ink-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-ink/10 py-5 text-sm text-ink-500 sm:flex-row sm:items-center sm:justify-between">
           <p>{`© ${currentYear} ${SITE_NAME}. All rights reserved.`}</p>
           <p className="label text-ink-400">Pune, India</p>
         </div>
       </div>
 
-      {/* Full wordmark — sized to always fit the width, fully visible */}
-      <div aria-hidden="true" data-inv-ignore className="pointer-events-none select-none">
-        <p className="shell whitespace-nowrap pb-6 pt-2 text-center font-display text-[clamp(3rem,14.2vw,13rem)] font-semibold leading-[1] tracking-[-0.04em] text-ink/[0.07]">
-          {SITE_NAME}
-        </p>
-      </div>
     </footer>
   );
 }

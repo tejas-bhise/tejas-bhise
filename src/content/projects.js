@@ -157,33 +157,40 @@ export const TECH_STACK = {
   ],
 };
 
-// Currently building — described from the project's own README (ReGuard-FL).
-export const reGuardProject = {
+// Latest research — described from the project's own README and learning pack (LAURA-FL).
+export const lauraProject = {
   id: 5,
-  title: "ReGuard-FL",
-  slug: "reguard-fl",
-  subtitle: "Trust-aware adaptive recovery and security validation of federated-learning updates",
+  title: "LAURA-FL",
+  slug: "laura-fl",
+  subtitle: "Lifecycle-Aware Adaptive Update Recovery Architecture for Federated Learning",
   type: "Research Project • Follow-up to FedShield",
-  tagline: "Decides which interrupted federated-learning uploads are worth resuming, validates recovered — possibly stale, possibly malicious — updates before aggregation, and guarantees each update is aggregated at most once, even across crashes and retries.",
-  technologies: ["Python", "PyTorch", "FastAPI", "SQLite", "SciPy", "Streamlit", "Hypothesis", "CIFAR-10"],
-  status: "In Progress",
-  problem: "Federated-learning servers receive updates over unreliable links: uploads get interrupted, recovered updates may be stale or malicious, and crashes or retries risk aggregating the same update twice.",
-  solution: "ReGuard-FL combines LAUR-FL, a utility-based policy that resumes an interrupted upload only when its expected value is positive, with Guardian v2, a multi-signal security validator, and an SQLite update ledger that enforces exactly-once aggregation after validation. FedShield's original Guardian is kept bit-exact as the baseline.",
-  keyChallenges: [
-    "Estimating whether an interrupted transfer will complete in time, using a model-free Kaplan-Meier predictor conditioned on how long the outage has lasted",
-    "Validating recovered, possibly stale updates against collusion, decoy, Sybil and adaptive attacks",
-    "Guaranteeing exactly-once aggregation across crashes, retries and resumable uploads"
+  tagline: "Federated learning that survives broken uploads and keeps backdoor attackers out — every update gets one durable record, broken uploads are resumed only when worth it and likely safe, every update is checked by Guardian, and no update is ever counted twice.",
+  technologies: ["Python", "PyTorch", "Federated Learning", "SQLite", "Streamlit", "Plotly", "CIFAR-10", "SVHN", "pytest"],
+  status: "Completed • Pre-registered evaluation",
+  metrics: [
+    { value: "2.9%", label: "Backdoor success (vs 59.8% undefended)" },
+    { value: "30/30", label: "Attackers caught, all by round 5" },
+    { value: "0 MB", label: "Data sent twice (vs 138 MB restarting)" },
+    { value: "73.2%", label: "Clean accuracy kept" },
   ],
-  pipeline: "Interrupted upload → LAUR-FL utility estimate → resumable authenticated transfer → integrity check → Guardian v2 validation → ledger eligibility gate → exactly-once aggregation",
+  problem: "In federated learning, two things go wrong in the real world and are usually solved separately: uploads break on weak internet — servers throw the update away or restart it from zero, and a lost reply can make a client send the same update twice — and some clients are attackers who send poisoned updates that plant hidden backdoors. Reliability systems resume late updates without asking whether they are safe, while security defences only look at updates that arrived complete and on time.",
+  solution: "LAURA-FL couples both problems around one durable record per update. It tracks every update in a crash-safe ledger, decides during a broken upload whether finishing it is worth it — chance it finishes × chance it passes the security check × value of its data, minus the bytes left — validates every finished update, resumed ones included, with Guardian, and aggregates only complete, approved, not-yet-used updates, exactly once.",
+  keyChallenges: [
+    "Treating an interrupted upload as something to track, judge and recover safely — without the recovery path becoming a new attack surface (fake disconnections, replays, swapping content mid-upload)",
+    "Keeping backdoor attackers out without throwing away honest clients that hold rare data, as existing defences like FLAME and DeepSight do",
+    "Guaranteeing no update is ever counted twice across broken connections, re-sent copies and crashes"
+  ],
+  pipeline: "Client update → Task ID in crash-safe ledger → broken upload: pieces kept → resume / restart / abandon decision → Guardian validation → two strikes: quarantine → exactly-once aggregation",
   implementationHighlights: [
-    { title: "LAUR-FL recovery policy", description: "Resumes an update only if its staleness-discounted value, times the probability the transfer completes in time and the probability the Guardian accepts it, outweighs the bandwidth it still needs." },
-    { title: "Guardian v2", description: "Combines behavioural change on a server proxy set, update norm, within-round and cross-round collusion similarity, and a robust reference of recently accepted updates — calibrated on held-out seeds." },
-    { title: "Update ledger", description: "An SQLite lifecycle state machine with separate gates for upload completion, integrity, security approval, eligibility and aggregation." },
-    { title: "Authenticated, crash-safe protocol", description: "Per-request HMAC authentication and resumable uploads, with crash recovery tested through injected crash points and real process kills." }
+    { title: "Track · crash-safe update ledger", description: "Every update gets a Task ID in an SQLite state machine. Pieces of a broken upload are kept, and a re-sent copy is recognised — never counted twice." },
+    { title: "Decide · upload-recovery rule", description: "Expected utility = chance it finishes (Kaplan–Meier completion model) × chance it passes the security check (Beta reputation) × value of its data, rare data counting more − cost of the bytes left. Resume, restart or abandon." },
+    { title: "Validate · Guardian", description: "A size check, a class-shift check that compares each client with its own past, and a registered sample-count rule. Two strikes → quarantine, and no more upload recovery for that client." },
+    { title: "Pre-registered, fair evaluation", description: "Thresholds fixed on separate calibration runs, never on evaluation runs. FLAME (USENIX Security 2022) and DeepSight (NDSS 2022) re-implemented and run in exactly the same setting, plus a live Streamlit dashboard that replays a real recorded run." }
   ],
   results: [
-    "Crash recovery, exactly-once aggregation and authentication validated in an HTTP demo with injected crashes and negative security checks.",
-    "Guardian v2 and LAUR-FL predictor calibration completed on held-out seeds.",
-    "Pre-registered evaluation of 286 runs in progress — everything runs locally on an Apple-silicon laptop, with no cloud or external GPU."
+    "Backdoor success on plain BadNets cut to 2.9% (no-attack level 2.8%) vs 59.8% with no defence, 75.7% with FLAME and 39.6% with DeepSight — CIFAR-10, 10 clients, 2 attackers, 5 seeds.",
+    "Caught 30 / 30 attackers, all by round 5, with 0 honest clients wrongly quarantined and 0.0% honest updates thrown away, while clean accuracy held at 73.2%.",
+    "On weak internet: 0 MB sent twice (vs 138 MB when restarting), 76.5% rare-class accuracy (vs 60.2%), and 0 updates counted twice across 24 runs.",
+    "Second dataset (SVHN): the boosted attack fully removed on all 5 seeds (0.9% vs 85.1% without defence). Everything runs locally on a MacBook Air M4 — no cloud or paid service."
   ],
 };

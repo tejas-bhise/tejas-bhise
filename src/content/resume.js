@@ -165,7 +165,6 @@ export const certifications = [
   { name: 'Machine Learning Model Deployment with FastAPI', issuer: 'Udemy', icon: 'Rocket' },
   { name: 'Python for Data Science', issuer: 'Udemy', icon: 'BookOpen' },
   { name: 'ChatGPT Generative AI', issuer: 'Udemy', icon: 'Zap' },
-  { name: 'AI for All', issuer: 'Infosys', icon: 'Target' },
 ];
 
 export const achievements = [

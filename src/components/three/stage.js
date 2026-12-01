@@ -183,7 +183,7 @@ export function createStage(canvas, opts = {}) {
     const h = pickHover();
     if (h !== hovered) {
       hovered = h;
-      canvas.style.cursor = h ? 'pointer' : 'grab';
+      canvas.style.cursor = h ? 'pointer' : 'default';
     }
     state.hovered = hovered;
     hoverables.forEach((o) => {

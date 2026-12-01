@@ -1,17 +1,34 @@
 import { BarChart3, CheckCircle2, Code2, GitBranch, Target, Zap } from 'lucide-react';
 import Pipeline from '../../ui/Pipeline';
+import { CountUp, trackPointer } from '../../ui/Fx';
 
 // Expanded case-study body shared by every project on the Projects page.
 // Section labels are the original ones; layout is a research-paper style spread.
-function Block({ icon: IconC, label, dark, children, className = '' }) {
+function Block({ icon: IconC, label, dark, children, className = '', onPointerMove }) {
   return (
-    <section className={className}>
+    <section className={className} onPointerMove={onPointerMove}>
       <div className={`mb-4 flex items-center gap-2 ${dark ? 'text-signal-400' : 'text-signal-600'}`}>
         <IconC className="h-3.5 w-3.5" aria-hidden="true" />
         <h4 className="label">{label}</h4>
       </div>
       {children}
     </section>
+  );
+}
+
+// Headline numbers for projects that report them (count up on view).
+export function Metrics({ items }) {
+  return (
+    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 lg:grid-cols-4">
+      {items.map((m) => (
+        <div key={m.label} className="group flex flex-col-reverse justify-end gap-2 bg-white p-5 transition-colors duration-500 hover:bg-paper-50 sm:p-6">
+          <dt className="text-[13px] leading-snug text-ink-500">{m.label}</dt>
+          <dd className="font-display text-[clamp(1.9rem,3.4vw,2.8rem)] font-semibold leading-none tracking-[-0.03em] tabular-nums text-ink transition-colors duration-500 group-hover:text-signal-600">
+            <CountUp value={m.value} />
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -25,10 +42,10 @@ export default function ProjectDetails({ project, dark = false }) {
     <div className={`space-y-12 border-t pt-10 ${rule}`}>
       {/* Problem / Solution */}
       <div className="grid gap-4 md:grid-cols-2">
-        <Block icon={Target} label="The Problem" dark={dark} className={`rounded-2xl border p-6 sm:p-7 ${card}`}>
+        <Block icon={Target} label="The Problem" dark={dark} onPointerMove={trackPointer} className={`glow-card rounded-2xl border p-6 sm:p-7 ${dark ? 'glow-card-dark' : ''} ${card}`}>
           <p className={`text-[15.5px] leading-relaxed ${body}`}>{project.problem}</p>
         </Block>
-        <Block icon={CheckCircle2} label="The Solution" dark={dark} className={`rounded-2xl border p-6 sm:p-7 ${card}`}>
+        <Block icon={CheckCircle2} label="The Solution" dark={dark} onPointerMove={trackPointer} className={`glow-card rounded-2xl border p-6 sm:p-7 ${dark ? 'glow-card-dark' : ''} ${card}`}>
           <p className={`text-[15.5px] leading-relaxed ${body}`}>{project.solution}</p>
         </Block>
       </div>
@@ -60,7 +77,7 @@ export default function ProjectDetails({ project, dark = false }) {
           }`}
         >
           {project.implementationHighlights?.map((h, i) => (
-            <div key={i} className={`flex flex-col gap-2 p-6 ${dark ? 'bg-ink-900' : 'bg-white'}`}>
+            <div key={i} className={`group/h flex flex-col gap-2 p-6 transition-colors duration-500 ${dark ? 'bg-ink-900 hover:bg-ink-800' : 'bg-white hover:bg-paper-50'}`}>
               <span className={`font-display text-[17px] font-semibold tracking-[-0.02em] ${strong}`}>{h.title}</span>
               <span className={`text-[14px] leading-relaxed ${body}`}>{h.description}</span>
             </div>

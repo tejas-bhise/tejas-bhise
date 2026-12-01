@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
-import { hasFinePointer } from '../../lib/motion';
+import { EASE, VIEWPORT, hasFinePointer } from '../../lib/motion';
 import DemoVideo from './DemoVideo';
 
 // Project screenshot presented in a minimal browser chrome with a subtle
@@ -31,19 +31,29 @@ export default function TiltMedia({ src, alt, href, dark = false, width = 1600, 
   };
 
   const img = (
-    <img
+    <motion.img
+      initial={reduce ? false : { scale: 1.18 }}
+      whileInView={{ scale: 1 }}
+      viewport={VIEWPORT}
+      transition={{ duration: 1.4, ease: EASE }}
       src={src}
       alt={alt}
       width={width}
       height={height}
       loading="lazy"
       decoding="async"
-      className="block h-auto w-full bg-[#0b0f1a] transition-transform duration-[1.2s] ease-expo group-hover/tilt:scale-[1.025]"
+      className="block h-auto w-full bg-[#0b0f1a]"
     />
   );
 
   return (
-    <div className={`[perspective:1400px] ${className}`}>
+    <motion.div
+      className={`[perspective:1400px] ${className}`}
+      initial={reduce ? false : { clipPath: 'inset(14% 10% 14% 10% round 28px)' }}
+      whileInView={{ clipPath: 'inset(-12% -8% -16% -8% round 18px)' }}
+      viewport={VIEWPORT}
+      transition={{ duration: 1.2, ease: EASE }}
+    >
       <motion.div
         ref={ref}
         onPointerMove={onMove}
@@ -80,6 +90,6 @@ export default function TiltMedia({ src, alt, href, dark = false, width = 1600, 
           {demo && <DemoVideo demo={demo} hoverRef={ref} />}
         </div>
       </motion.div>
-    </div>
+    </motion.div>
   );
 }

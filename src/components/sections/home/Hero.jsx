@@ -1,30 +1,38 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowRight, MousePointerClick } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { HERO } from '../../../content/home';
 import { SOCIAL_LINKS } from '../../../content/site';
 import { RouteLink } from '../../../lib/router';
 import { EASE } from '../../../lib/motion';
-import { INTRO_DELAY } from '../../../lib/intro';
 import { scrollToElement, useLenis } from '../../../lib/smoothScroll';
-import { SplitWords } from '../../ui/Reveal';
+import { HandArrow, RollText, Scribble, SplitChars } from '../../ui/Fx';
 import Magnetic from '../../ui/Magnetic';
 import Icon from '../../ui/Icon';
 import LazyScene from '../../three/LazyScene';
 import { loadWorkspace } from '../../three/loaders';
 
+// Second screen (after the portrait stage): the introduction with the
+// interactive 3D workspace. Entrance plays as it scrolls into view.
 const rise = (delay) => ({
   initial: { opacity: 0, y: 14 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, ease: EASE, delay: INTRO_DELAY + delay },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.7, ease: EASE, delay },
 });
 
 export default function Hero() {
   const ref = useRef(null);
   const lenis = useLenis();
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-18%']);
+  const textY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['0%', '-18%']);
   const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  // the diorama tips back and recedes as you scroll away (scene itself untouched)
+  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
+  const sceneRX = useTransform(p, [0, 1], reduce ? [0, 0] : [0, 14]);
+  const sceneScale = useTransform(p, [0, 1], reduce ? [1, 1] : [1, 0.86]);
+  const sceneY = useTransform(p, [0, 1], reduce ? ['0%', '0%'] : ['0%', '10%']);
 
   return (
     <section ref={ref} className="relative isolate overflow-hidden" aria-labelledby="hero-title">
@@ -50,9 +58,9 @@ export default function Hero() {
             id="hero-title"
             className="mt-8 font-display text-[clamp(4rem,10.5vw,8.6rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-ink"
           >
-            <SplitWords text={HERO.firstName} animateOnMount delay={INTRO_DELAY + 0.1} />
+            <SplitChars text={HERO.firstName} delay={0.05} />
             <br />
-            <SplitWords text={HERO.lastName} animateOnMount delay={INTRO_DELAY + 0.18} />
+            <SplitChars text={HERO.lastName} delay={0.2} />
           </h1>
 
           <motion.p
@@ -60,7 +68,10 @@ export default function Hero() {
             className="mt-7 font-display text-[clamp(1.35rem,2.2vw,1.8rem)] font-medium leading-snug tracking-[-0.015em] text-ink-600"
           >
             {HERO.roleLead}
-            <span className="text-signal-600">{HERO.roleAccent}</span>
+            <span className="relative inline-block text-signal-600">
+              {HERO.roleAccent}
+              <Scribble className="-bottom-2 h-3" delay={1.1} />
+            </span>
           </motion.p>
           <motion.p {...rise(0.38)} className="mt-4 max-w-[44ch] text-[17px] leading-[1.75] text-ink-500 text-pretty">
             {HERO.intro}
@@ -69,13 +80,13 @@ export default function Hero() {
           <motion.div {...rise(0.46)} className="mt-9 flex flex-wrap items-center gap-3">
             <Magnetic>
               <RouteLink to="projects" className="btn-primary group">
-                {HERO.primaryCta}
+                <RollText>{HERO.primaryCta}</RollText>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </RouteLink>
             </Magnetic>
             <Magnetic>
-              <RouteLink to="resume" className="btn-ghost">
-                {HERO.secondaryCta}
+              <RouteLink to="resume" className="btn-ghost group">
+                <RollText>{HERO.secondaryCta}</RollText>
               </RouteLink>
             </Magnetic>
             <span aria-hidden="true" className="mx-1 hidden h-6 w-px bg-ink/15 sm:block" />
@@ -89,11 +100,14 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* 3D system diorama */}
-        <motion.div {...rise(0.2)} className="relative lg:col-span-6">
-          <LazyScene eager loader={loadWorkspace} className="h-[340px] sm:h-[480px] lg:h-[min(660px,78svh)]" />
-          <p className="label mt-1 flex items-center justify-center gap-2 text-ink-400 lg:-mt-4" aria-hidden="true">
-            <MousePointerClick className="h-3.5 w-3.5 text-signal-600" />
+        {/* 3D workspace */}
+        <motion.div {...rise(0.2)} className="relative [perspective:1600px] lg:col-span-6">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-[8%] bottom-[10%] top-[18%] -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.9),rgba(255,255,255,0)_70%)]" />
+          <motion.div style={{ rotateX: sceneRX, scale: sceneScale, y: sceneY }} className="origin-[50%_30%] will-change-transform">
+            <LazyScene eager loader={loadWorkspace} className="h-[340px] sm:h-[480px] lg:h-[min(660px,78svh)]" />
+          </motion.div>
+          <p className="mt-1 flex -rotate-2 items-end justify-center gap-2 font-hand text-[1.45rem] leading-none text-ink-500 lg:-mt-4" aria-hidden="true">
+            <HandArrow className="h-9 w-12 -translate-y-1 text-signal-600" />
             <span className="hidden sm:inline">Hover around the desk · click the lamp, mug or screens</span>
             <span className="sm:hidden">Tap things on the desk</span>
           </p>
