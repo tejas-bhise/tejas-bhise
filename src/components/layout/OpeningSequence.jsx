@@ -2,17 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { HERO } from '../../content/home';
-import { SITE_NAME } from '../../content/site';
 import { EASE } from '../../lib/motion';
 import Magnetic from '../ui/Magnetic';
 
-export const PORTRAIT = {
-  src: '/portrait/portrait-1100.webp',
-  srcSet: '/portrait/portrait-420.webp 420w, /portrait/portrait-720.webp 720w, /portrait/portrait-1100.webp 1100w',
-  alt: `Portrait of ${SITE_NAME}`,
-};
 
-// Beats: black → opening title → name → subtitle → portrait reveal → role → ENTER
+// Beats: black → opening title → name → subtitle → role → ENTER
 const TIMELINE = [
   { at: 300, beat: 1 },
   { at: 1700, beat: 2 },
@@ -91,31 +85,15 @@ export default function OpeningSequence({ onDone }) {
         )}
       </AnimatePresence>
 
-      {/* beat 4 — portrait reveal */}
-      <motion.div
-        className="absolute inset-x-0 bottom-0 z-0 mx-auto flex h-[68vh] max-w-[900px] items-end justify-center"
-        initial={{ opacity: 0, scale: 1.12, filter: 'blur(18px) brightness(0.3)' }}
-        animate={beat >= 4 ? { opacity: 1, scale: 1, filter: 'blur(0px) brightness(1)' } : {}}
-        transition={{ duration: 1.6, ease: EASE }}
-      >
-        <img
-          src={PORTRAIT.src}
-          srcSet={PORTRAIT.srcSet}
-          sizes="(max-width: 768px) 100vw, 900px"
-          alt={PORTRAIT.alt}
-          fetchpriority="high"
-          className="h-full w-auto max-w-none object-contain object-bottom portrait-fade"
-        />
-      </motion.div>
       <div aria-hidden="true" className="absolute inset-0 z-[1] bg-[radial-gradient(70%_60%_at_50%_40%,transparent_30%,rgba(0,0,0,0.85)_100%)]" />
 
-      {/* beats 2–3 — name + subtitle (rise above the portrait at beat 4) */}
+      {/* beats 2–3 — name + subtitle */}
       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
         <motion.h1
           className="font-display font-semibold leading-[0.85] tracking-[-0.03em] text-paper drop-shadow-[0_8px_40px_rgba(0,0,0,0.8)]"
           style={{ fontSize: 'clamp(3.6rem, 14vw, 11rem)' }}
           initial={{ opacity: 0, scale: 1.25, filter: 'blur(20px)', letterSpacing: '0.35em' }}
-          animate={beat >= 2 ? { opacity: 1, scale: 1, filter: 'blur(0px)', letterSpacing: '-0.03em', y: beat >= 4 ? '-30vh' : 0 } : {}}
+          animate={beat >= 2 ? { opacity: 1, scale: 1, filter: 'blur(0px)', letterSpacing: '-0.03em' } : {}}
           transition={{ duration: 1.3, ease: EASE }}
         >
           {HERO.firstName} <span className="text-signal-400">{HERO.lastName}</span>
@@ -123,7 +101,7 @@ export default function OpeningSequence({ onDone }) {
         <motion.p
           className="mt-3 font-mono text-xs font-medium uppercase text-paper/70 [text-shadow:0_2px_20px_rgba(0,0,0,0.9)] sm:text-sm"
           initial={{ opacity: 0, letterSpacing: '1.4em' }}
-          animate={beat >= 3 ? { opacity: 1, letterSpacing: '0.7em', y: beat >= 4 ? '-30vh' : 0 } : {}}
+          animate={beat >= 3 ? { opacity: 1, letterSpacing: '0.7em' } : {}}
           transition={{ duration: 1.1, ease: EASE }}
         >
           Portfolio

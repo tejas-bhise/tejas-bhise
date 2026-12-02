@@ -204,7 +204,8 @@ function SkillGlobe({ skills, active, reduce }) {
       return [Math.cos(th) * r, y, Math.sin(th) * r];
     };
     const pts = skills.map((_, i) => fib(n, i));
-    const dots = Array.from({ length: 340 }, (_, i) => fib(340, i));
+    const DOTS = window.innerWidth < 768 ? 140 : 340;
+    const dots = Array.from({ length: DOTS }, (_, i) => fib(DOTS, i));
     const rings = [];
     // latitudes
     for (const lat of [-0.6, -0.3, 0, 0.3, 0.6]) {

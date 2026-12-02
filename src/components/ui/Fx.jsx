@@ -135,7 +135,7 @@ export function SplitChars({ text, className = '', delay = 0, stagger = 0.035, o
 // Fixed, very soft drifting light behind the page content.
 export function AmbientBackdrop() {
   return (
-    <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div aria-hidden="true" className="perf-heavy grain pointer-events-none fixed inset-0 z-0 overflow-hidden">
       <div className="ambient-blob -left-[12vw] top-[8vh] h-[60vmax] w-[60vmax] bg-[radial-gradient(closest-side,rgba(229,69,44,0.055),transparent)]" />
       <div
         className="ambient-blob -right-[18vw] top-[40vh] h-[70vmax] w-[70vmax] bg-[radial-gradient(closest-side,rgba(47,75,255,0.05),transparent)]"

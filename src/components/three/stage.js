@@ -53,7 +53,7 @@ export function createStage(canvas, opts = {}) {
   } = opts;
 
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.25 : 2));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -70,7 +70,7 @@ export function createStage(canvas, opts = {}) {
   const sun = new DirectionalLight(0xffffff, 2.1);
   sun.position.set(...sunPos);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(compact ? 1024 : 2048, compact ? 1024 : 2048);
+  sun.shadow.mapSize.set(compact ? 512 : 2048, compact ? 512 : 2048);
   Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 34 });
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.02;

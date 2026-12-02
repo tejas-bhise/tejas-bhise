@@ -240,7 +240,7 @@ export function ResearchProject({ project, open, onToggle, cardRef }) {
               <span className="sm:hidden">Tap to speed up</span>
             </p>
           </div>
-          <LazyScene loader={loadFedShield} className="h-[460px] sm:h-[560px] lg:h-[640px]" />
+          <LazyScene loader={loadFedShield} className="h-[300px] sm:h-[560px] lg:h-[640px]" />
         </Reveal>
         <DetailsPanel id={panel} open={open} project={project} />
       </div>
@@ -305,7 +305,7 @@ export function BuildingProject({ project, open, onToggle, cardRef, heading }) {
               Click a client to send its update · anywhere for a batch
             </p>
           </div>
-          <LazyScene loader={loadLaura} className="h-[460px] sm:h-[560px] lg:h-[640px]" />
+          <LazyScene loader={loadLaura} className="h-[300px] sm:h-[560px] lg:h-[640px]" />
         </Reveal>
         <DetailsPanel id={panel} open={open} project={project} />
       </div>

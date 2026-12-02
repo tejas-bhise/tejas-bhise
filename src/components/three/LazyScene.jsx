@@ -9,6 +9,13 @@ export default function LazyScene({ loader, className = '', eager = false }) {
   const [el, setEl] = useState(null);
   const onReady = useCallback(() => setReady(true), []);
 
+  // fetch the scene's code early (idle time) so it is ready before it is reached
+  useEffect(() => {
+    const pre = () => loader().catch(() => {});
+    const id = 'requestIdleCallback' in window ? window.requestIdleCallback(pre, { timeout: 2500 }) : setTimeout(pre, 1200);
+    return () => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : clearTimeout(id));
+  }, [loader]);
+
   useEffect(() => {
     if (!el) return undefined;
     let idle = 0;
@@ -27,7 +34,7 @@ export default function LazyScene({ loader, className = '', eager = false }) {
           io.disconnect();
         }
       },
-      { rootMargin: '400px 0px' }
+      { rootMargin: '1400px 0px' }
     );
     io.observe(el);
     return () => io.disconnect();

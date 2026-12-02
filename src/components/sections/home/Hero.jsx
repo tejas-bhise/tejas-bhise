@@ -12,7 +12,7 @@ import Icon from '../../ui/Icon';
 import LazyScene from '../../three/LazyScene';
 import { loadWorkspace } from '../../three/loaders';
 
-// Second screen (after the portrait stage): the introduction with the
+// The introduction with the
 // interactive 3D workspace. Entrance plays as it scrolls into view.
 const rise = (delay) => ({
   initial: { opacity: 0, y: 14 },

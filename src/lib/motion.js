@@ -12,7 +12,10 @@ export const stagger = (staggerChildren = 0.08, delayChildren = 0) => ({
   visible: { transition: { staggerChildren, delayChildren } },
 });
 
-export const VIEWPORT = { once: true, margin: '0px 0px -6% 0px' };
+// Touch devices start reveals before the element reaches the screen, so content
+// is already settled when it scrolls into view (no half-faded blocks).
+const TOUCH = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
+export const VIEWPORT = { once: true, margin: TOUCH ? '0px 0px 25% 0px' : '0px 0px -6% 0px' };
 
 // True on devices with a precise pointer (mouse/trackpad) — used to gate
 // hover-only flourishes such as magnetic buttons and the cursor.

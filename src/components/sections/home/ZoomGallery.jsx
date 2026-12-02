@@ -37,7 +37,7 @@ export default function ZoomGallery() {
 
   if (reduce) return null;
   return (
-    <section ref={ref} aria-hidden="true" className="relative h-[260vh]">
+    <section ref={ref} aria-hidden="true" className="relative hidden h-[260vh] lg:block">
       <div className="sticky top-0 h-screen overflow-hidden">
         {FRAMES.map((f, i) => (
           <Frame key={f.src ?? 'laura'} f={f} i={i} progress={scrollYProgress} reduce={reduce} />

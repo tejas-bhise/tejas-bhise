@@ -421,3 +421,30 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Phones / tablets / touch: drop the expensive paint effects ───────────── */
+@media (max-width: 1023px), (hover: none) {
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .ambient-blob,
+  .aurora > span,
+  .grid-floor,
+  .gyro,
+  .shine {
+    animation: none !important;
+  }
+  .grain::after,
+  .light-streak {
+    display: none !important;
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.86);
+  }
+  .perf-heavy {
+    display: none !important;
+  }
+}

@@ -84,7 +84,7 @@ export default function SceneCanvas({ build, onReady, ariaLabel, buildOpts, chil
     <div className="relative h-full w-full">
       <canvas ref={canvasRef} className="block h-full w-full touch-pan-y" role="img" aria-label={ariaLabel} />
       {children}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 max-sm:hidden">
         {labels.map((l) => (
           <span
             key={l.id}

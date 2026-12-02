@@ -265,7 +265,7 @@ const Resume = () => {
       </header>
 
 
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[700px] bottom-0 overflow-hidden">
+      <div aria-hidden="true" className="perf-heavy pointer-events-none absolute inset-x-0 top-[700px] bottom-0 overflow-hidden">
         <div className="absolute left-[30%] top-[4%] h-[520px] w-[620px] rounded-full bg-[#F2DDD2]/60 blur-[110px]" />
         <div className="absolute right-[-5%] top-[30%] h-[560px] w-[620px] rounded-full bg-[#DCE2F1]/70 blur-[120px]" />
         <div className="absolute left-[20%] top-[58%] h-[520px] w-[640px] rounded-full bg-[#EDE3D6]/70 blur-[110px]" />
